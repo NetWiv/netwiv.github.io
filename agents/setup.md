@@ -1,8 +1,8 @@
 # Set up NetWiv for a coding agent
 
 You are a coding agent helping the user set up [NetWiv](https://netwiv.github.io), a .NET desktop
-framework on the OS WebView. Follow these steps in order. The newest release is
-**NetWiv 0.3.0** (https://github.com/kim0522ms/NetWiv/releases/tag/v0.3.0).
+framework on the OS WebView. Follow these steps in order. Releases are listed at
+https://github.com/kim0522ms/NetWiv/releases; step 3 finds the newest one.
 
 Rules:
 
@@ -57,21 +57,26 @@ Command Line Tools (`xcode-select --install`) on macOS, and `clang` with
 
 ## 3. Install the CLI from the release bundle
 
+Find the newest release: read `tag_name` from https://api.github.com/repos/kim0522ms/NetWiv/releases/latest
+(for example `v1.2.3`; with the GitHub CLI, `gh release view --repo kim0522ms/NetWiv`).
+`<version>` below is that tag without the leading `v`. Tell the user which
+version you found.
+
 Download both files from the release into a new folder:
 
-- https://github.com/kim0522ms/NetWiv/releases/download/v0.3.0/NetWiv-0.3.0-packages.zip
-- https://github.com/kim0522ms/NetWiv/releases/download/v0.3.0/SHA256SUMS
+- https://github.com/kim0522ms/NetWiv/releases/download/v<version>/NetWiv-<version>-packages.zip
+- https://github.com/kim0522ms/NetWiv/releases/download/v<version>/SHA256SUMS
 
 Verify the ZIP's SHA-256 against `SHA256SUMS` and stop if it does not match.
 The ZIP has `packages/` at its root. Extract it to a lasting folder, such as
-`~/.netwiv/feeds/0.3.0` (`%USERPROFILE%\.netwiv\feeds\0.3.0` on
+`~/.netwiv/feeds/<version>` (`%USERPROFILE%\.netwiv\feeds\<version>` on
 Windows), not a temporary or Downloads folder: each new project records the
 feed's absolute path in its `NuGet.Config`, and restoring breaks if the folder
 is removed. Tell the user where it is. Then install the CLI with that
 `packages` folder as the source.
 
 ```sh
-dotnet tool install --global NetWiv.Cli --version 0.3.0 --add-source <extracted>/packages
+dotnet tool install --global NetWiv.Cli --version <version> --add-source <extracted>/packages
 ```
 
 Use `update` instead of `install` when an older CLI is present. On macOS and

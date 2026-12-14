@@ -1,0 +1,20 @@
+{
+  "latest": "0.4.1",
+  "archives": [
+    "0.4.0"
+  ],
+  "hashes": {
+    "0.4.0": "e88bd0de99d1e01a1876f923cfe7a870e89bc32a559e414ae8f3ea78c9b2abaf"
+  },
+  "build": {
+    "version": "0.4.1",
+    "sdk": {
+      "commit": "6cd5dd26337ec4b6839938fbb109ca60823c9903",
+      "dirty": false
+    },
+    "site": {
+      "commit": "7599b6a8b13f1e926fa8c1875bf890d729595bff",
+      "dirty": false
+    }
+  }
+}

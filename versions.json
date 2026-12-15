@@ -1,19 +1,23 @@
 {
-  "latest": "0.4.1",
+  "latest": "0.4.3",
   "archives": [
+    "0.4.2",
+    "0.4.1",
     "0.4.0"
   ],
   "hashes": {
-    "0.4.0": "e88bd0de99d1e01a1876f923cfe7a870e89bc32a559e414ae8f3ea78c9b2abaf"
+    "0.4.1": "8fc4b475412bce40040467c959e1654e39e7d45fed329c257cbefb8e6c70fb3c",
+    "0.4.0": "e88bd0de99d1e01a1876f923cfe7a870e89bc32a559e414ae8f3ea78c9b2abaf",
+    "0.4.2": "07cb7fe79c1040e6268f06abb0e36b4f4799709d4b5fa93bd0ac2c5f4e41ca50"
   },
   "build": {
-    "version": "0.4.1",
+    "version": "0.4.3",
     "sdk": {
-      "commit": "6cd5dd26337ec4b6839938fbb109ca60823c9903",
+      "commit": "7ca540aba80eaced656d6ac793f14f8f70307f2d",
       "dirty": false
     },
     "site": {
-      "commit": "e37e57a4ee614621be62a70eda8af615bea8dfdf",
+      "commit": "5a67dbd08d3212729115d71c5c54a5465949b94b",
       "dirty": false
     }
   }

@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta name="robots" content="noindex"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Direct desktop services | NetWiv · 0.4.2</title><link rel="canonical" href="https://netwiv.github.io/0.4.2/ko/technical/services/"/><link rel="alternate" hreflang="en" href="https://netwiv.github.io/0.4.2/technical/services/"/><link rel="alternate" hreflang="ko" href="https://netwiv.github.io/0.4.2/ko/technical/services/"/><link rel="alternate" hreflang="x-default" href="https://netwiv.github.io/0.4.2/technical/services/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/0.4.2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.0"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Direct desktop services"/><meta property="og:type" content="article"/><meta property="og:url" content="https://netwiv.github.io/0.4.2/ko/technical/services/"/><meta property="og:locale" content="ko"/><meta property="og:description" content="A .NET desktop framework built on OS WebViews, with optional NativeAOT publishing."/><meta property="og:site_name" content="NetWiv · 0.4.2"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A .NET desktop framework built on OS WebViews, with optional NativeAOT publishing."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/0.4.2/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/0.4.2/_astro/tokens.CxbVeAnN.css"><link rel="stylesheet" href="/0.4.2/_astro/index.CiRuZIMS.css"><style>select:where(.astro-dyfz7xjc){color:inherit;background:var(--sl-color-bg,Canvas);border:1px solid var(--sl-color-gray-5,currentColor);font:inherit;cursor:pointer;max-width:100%;padding:.35rem .45rem;font-size:.875rem}select:where(.astro-dyfz7xjc):disabled{opacity:1;cursor:default}
+</style><script type="module" src="/0.4.2/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">콘텐츠로 이동</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><a href="/ko" class="site-title sl-flex astro-6rvad3va"><img class="light:sl-hidden print:hidden astro-6rvad3va" alt src="/0.4.2/_astro/mark-dark.De9HDhv7.svg" width="360" height="360"><img class="dark:sl-hidden print:block astro-6rvad3va" alt src="/0.4.2/_astro/mark-light.B4tbExzK.svg" width="360" height="360"><span class="astro-6rvad3va" translate="no">NetWiv · 0.4.2</span></a></div><div class="sl-flex print:hidden astro-by6fddyj"><netwiv-search class="astro-by6fddyj astro-tpw2gitq" data-pagefind-ignore="true"><button class="launch astro-tpw2gitq" aria-keyshortcuts="Control+K Meta+K" aria-label="문서와 API 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="astro-tpw2gitq"><circle cx="10" cy="10" r="7" class="astro-tpw2gitq"></circle><path d="m16 16 6 6" class="astro-tpw2gitq"></path></svg><span class="astro-tpw2gitq">문서와 API 검색</span><kbd class="astro-tpw2gitq">Ctrl K</kbd></button><dialog aria-label="문서와 API 검색" class="astro-tpw2gitq"><div class="query astro-tpw2gitq"><input type="search" aria-label="문서와 API 검색" placeholder="창 제목 변경, SetTitleAsync…" autocomplete="off" class="astro-tpw2gitq"><button class="close astro-tpw2gitq" aria-label="닫기">Esc</button></div><div class="filters astro-tpw2gitq"><button data-kind="all" aria-pressed="true" class="astro-tpw2gitq">전체</button><button data-kind="C#" aria-pressed="false" class="astro-tpw2gitq">C#</button><button data-kind="TypeScript" aria-pressed="false" class="astro-tpw2gitq">TypeScript</button><button data-kind="type" aria-pressed="false" class="astro-tpw2gitq">타입</button><button data-kind="method" aria-pressed="false" class="astro-tpw2gitq">메서드</button><button data-kind="property" aria-pressed="false" class="astro-tpw2gitq">속성</button><button data-kind="guide" aria-pressed="false" class="astro-tpw2gitq">가이드</button></div><p role="status" class="astro-tpw2gitq"></p><div class="results astro-tpw2gitq"></div></dialog></netwiv-search><script type="module" src="/0.4.2/_astro/SdkSearch.astro_astro_type_script_index_0_lang.CBzn2MKu.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"><a href="https://github.com/kim0522ms/NetWiv" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">테마 선택</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">어두운 테마</option><option value="light" class="astro-2z5xp7gb">밝은 테마</option><option value="auto" selected class="astro-2z5xp7gb">자동</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><select data-doc-version="0.4.2" aria-label="문서 버전" disabled class="astro-dyfz7xjc"><option value="0.4.2" class="astro-dyfz7xjc">0.4.2</option></select><script type="module" src="/0.4.2/_astro/VersionPicker.astro_astro_type_script_index_0_lang.y1AzijbT.js"></script><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">언어 선택</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="/0.4.2/technical/services/" class="astro-2z5xp7gb">English</option><option value="/0.4.2/ko/technical/services/" selected class="astro-2z5xp7gb">한국어</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="메인"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">메뉴</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="02vkekc" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">NetWiv Desktop 개발 안내</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">시작하기</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/choose/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">프로젝트 구성 도우미</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/dotnet/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">.NET 버전 선택하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/frameworks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">프론트엔드 프레임워크 비교</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/install/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">개발 환경과 도구 설치</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/source/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">소스 빌드와 기존 웹 앱 연결</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/hot-reload/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">개발 중 핫 리로드</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/coding-agents/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">코딩 에이전트 연결</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">핵심 개념</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/lifecycle/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">앱 시작부터 종료까지</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/endpoints/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">C# 엔드포인트와 생성 계약</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/backend/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">창 없이 엔드포인트 호출하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/permissions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">호출자별 권한 부여</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/assets/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">웹 자산과 선택한 파일 제공</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">프론트엔드</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/web/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">웹 프레임워크 연결</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/vanilla/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Vanilla JS로 시작하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/react/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">React로 시작하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/vue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Vue로 시작하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/svelte/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Svelte로 시작하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/angular/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Angular로 시작하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/blazor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Razor 카운터 만들기</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">실전 튜토리얼</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/notes-app/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">NetWiv Notes 실행하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/hello/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">1 · 버튼에서 C# 호출하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/notes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">2 · 메모 저장하고 다시 열기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/settings/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">3 · 편집기 설정 기억하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/progress/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">4 · 진행률 표시와 취소</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/multiple/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">5 · 창 두 개 열기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/tray/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">6 · 창 메뉴와 트레이 아이콘</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/database/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">7 · SQLite 메모 목록 만들기</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">데스크톱 기능</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/bindings/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">JavaScript에서 창 제어하기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/events/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">이벤트 구독과 전송</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/services/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">대화상자·클립보드·알림</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/extensions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">범위를 제한한 파일 서비스 추가</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/vault/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">호스트에서 자격 증명 관리</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/integration/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">앱 활성화와 단일 인스턴스</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">빌드와 배포</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/release-packages/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">앱 게시와 설치 파일 생성</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/app-size/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">최소 앱 배포 크기</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/windows/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Windows x64와 WebView2</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/linux/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Linux x64와 X11·Wayland</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/macos/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">macOS arm64와 WKWebView</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">앱 문제 해결</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">도구와 설정</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/desktop-toolchain/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">CLI 명령어 레퍼런스</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/config/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">netwiv.conf.json 설정</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">릴리스</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/guides/changes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">0.4.2 변경 사항</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">프론트엔드 API</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/frontend/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">@netwiv/desktop</span></a></li><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/frontend/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">TypeScript API 색인</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">C# API 레퍼런스</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.4.2/ko/api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">C# API</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/kim0522ms/NetWiv" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">테마 선택</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">어두운 테마</option><option value="light" class="astro-2z5xp7gb">밝은 테마</option><option value="auto" selected class="astro-2z5xp7gb">자동</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><select data-doc-version="0.4.2" aria-label="문서 버전" disabled class="astro-dyfz7xjc"><option value="0.4.2" class="astro-dyfz7xjc">0.4.2</option></select><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">언어 선택</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="/0.4.2/technical/services/" class="astro-2z5xp7gb">English</option><option value="/0.4.2/ko/technical/services/" selected class="astro-2z5xp7gb">한국어</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">목차<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">개요</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/0.4.2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">개요</span></a></li></ul></nav></starlight-toc><script type="module" src="/0.4.2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><aside data-version-notice data-pagefind-ignore hidden class="astro-x45upqjh"></aside><h1 id="_top" class="astro-bebwqqxs">Direct desktop services</h1><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`input`),t=this.querySelector(`ul`),n=this.querySelector(`output`),r=[...t.children],i=()=>{let i=e.value.trim().toLowerCase();t.hidden=!i;let a=0;for(let e of r){let[t,n]=e.querySelectorAll(`a`),r=t.textContent.split(` · `)[0],o=i&&e.dataset.members?.split(` `).find(e=>e&&(r+`.`+e).toLowerCase().includes(i)&&!r.toLowerCase().includes(i));n.hidden=!o,o&&(n.textContent=`↳ `+o,n.href=t.href+`#`+o.toLowerCase()),e.hidden=!o&&!t.textContent.toLowerCase().includes(i),e.hidden||a++}n.value=i?a+` / `+r.length:``};e.oninput=i,i(),this.hidden=!1}};customElements.get(`netwiv-symbols`)||customElements.define(`netwiv-symbols`,e);</script><p class="sl-flex astro-gsljcgkv"><svg aria-hidden="true" class="astro-gsljcgkv astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-color: var(--sl-color-orange-high);--sl-icon-size: 1.5em;"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg><span class="astro-gsljcgkv">이 콘텐츠는 아직 번역되지 않았습니다.</span></p></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><p><code dir="auto">NetWiv.Desktop.Services</code> provides a typed, UI-owned menu graph and Windows,
+GTK3 and AppKit adapters behind <code dir="auto">IDesktopServices</code>. It references
+<code dir="auto">NetWiv.Desktop</code>; it does not use the legacy JSON runtime, Rust service
+libraries, reflection discovery or runtime code generation. Windows and Linux
+use direct source-generated native imports. AppKit uses the matching small
+Objective-C ABI shim shipped with the macOS backend.</p>
+<p>Construct the platform service on its running desktop dispatcher. Mutate menus,
+tray icons and shortcuts on that dispatcher. Async clipboard, dialog and
+notification methods admit work through the dispatcher. Await <code dir="auto">DisposeAsync</code>
+before stopping it, particularly while a dialog or portal request is pending.
+Use <code dir="auto">SupportedCapabilities</code>, menu <code dir="auto">SupportedActions</code> and placement/popup flags;
+missing OS facilities and unsupported actions fail explicitly.</p>
+<p>Menu roots and submenus can share logical nodes. <code dir="auto">SetItems</code> prepares all native
+projections before committing logical state; failure preserves the graph and
+attempts to restore prior native attachments. A rollback failure is reported.
+Disposing one attachment preserves the graph and other attachments; destroying
+a native window removes its attachment. <code dir="auto">ReleaseDetached</code> releases exactly the
+supplied roots/nodes, with no implicit recursive deletion. It rejects objects
+referenced by a retained graph, window, application menu or tray. Active popups and About panels
+retain their exact snapshot even after logical mutation; <code dir="auto">TryReleaseDetached</code>
+returns false only for this temporary native retention. Ownership and other live
+references still throw. After release, getters/mutations throw and queued stale
+activations are dropped. Keep the exact objects owned by a declarative graph,
+swap the tray/attachment first, then release the retired set after popup closure.
+Objects not explicitly released live until service disposal.
+Native window menu slots have one service owner. The macOS application-menu slot
+is also exclusive across services; focused window menus take precedence over its
+fallback. Ownership transfers only after detachment, closure or disposal.
+Disabled ancestors suppress descendant shortcuts. <code dir="auto">ShortcutKey</code> is platform
+neutral, and <code dir="auto">Primary</code> resolves to the platform’s primary modifier. Duplicate
+resolved shortcuts are rejected. Icons use owned RGBA pixel buffers.
+<code dir="auto">GetRetainedImages(root)</code> returns exact image identities held by that root’s
+retired popup/About snapshots. Include these in an owning resource’s pixel
+budget until native closure; updating the same logical node does not release its
+old pixels early.</p>
+<p><code dir="auto">MenuItemOptions.About</code> supplies <code dir="auto">AboutMetadata</code> only with the About action.
+Names, versions, authors, comments, copyright, license, website, credits and a
+bounded owned icon are immutable snapshot content. Authors are defensively copied
+before publication (at most 64 entries); all limits count UTF-16 code units, with
+a 65,536-unit aggregate text limit and a 256-by-256 pixel icon limit. Credits and
+display text are plain text. Websites must be absolute HTTP/HTTPS without
+credentials; declaring one does not open it. GTK exposes a native user-clicked
+website link; Windows displays the address as plain text. These are About UI
+interactions, not guest programmatic opener authority.
+Windows uses its owned TaskDialog cancellation/parent-lifetime path and GTK uses
+GtkAboutDialog. A panel retains its selected metadata/icon through graph changes;
+parent destruction and service shutdown close it before native cleanup completes.
+<code dir="auto">ActionFailed</code> reports asynchronous menu-action failures on the UI dispatcher.</p>
+<p>On Windows, menu accelerators register automatically with the backend’s native
+message-filter registry. <code dir="auto">PreTranslateMessage</code> remains available for a custom
+host; accelerator capability is false without a registered filter. Native
+command IDs are allocated process-wide without reuse, with explicit exhaustion
+at 65,535. Native command IDs distinguish logical ancestor paths, so a disabled
+alias cannot admit a stale command just because another alias is enabled.
+Admission checks effective enabled state before native roles run; accelerators
+select an enabled path. Menu accelerators cannot use the Windows modifier. Supported native
+roles include About, Quit, Hide, Minimize, Maximize, Restore, CloseWindow and
+Fullscreen. Edit actions target the focused WebView2 controller in the owning
+window. With the Windows or GTK desktop backend dispatcher, <code dir="auto">AttachApplication</code>
+installs a default menu for existing and future top-level windows. An explicit
+window attachment overrides the default. Detaching the override restores the
+current application menu. Popup menus are separate. GTK and Win32 Fullscreen
+act on the menu’s own top-level window.
+Windows and X11 expose <code dir="auto">BringAllToFront</code> for application, window, popup and tray
+menus with a backend dispatcher. Only mapped, non-minimized top-level windows
+of this application are raised, with the invoking window last. Wayland
+omits this action. See platform contracts (<code dir="auto">docs/desktop-platform-contracts.ko.md</code>).</p>
+<p>GTK <code dir="auto">Hide</code> hides exactly the attached native window and preserves sibling
+visibility. This is a NetWiv extension beyond the pinned GTK menu baseline;
+<code dir="auto">HideOthers</code> remains unsupported. GTK native commands check the exact current
+ancestor path, enabled state and unchanged role before their effect and queued
+event. A different enabled alias cannot authorize a disabled or removed path in
+a retained popup.</p>
+<p>Windows tray icons own their HWND registration and HICON, support tooltip,
+RGBA/file icons, visibility, clicks, rectangle queries and context menus.
+<code dir="auto">TaskbarCreated</code> restores registrations; failure reaches <code dir="auto">ShellError</code>. Desired
+visibility is distinct from registration, so failed recovery can be retried with
+<code dir="auto">SetVisible(true)</code>. Each add negotiates shell protocol Version 4; callback IDs
+are bounded to 16 bits and are never reused within the process, including after
+broker destruction. Exhaustion is explicit. The optional
+<code dir="auto">IInteractiveDesktopTrayIcon</code> provides button down/up, double-click, pointer
+enter/move/leave, keyboard activation and context requests with captured screen
+anchors. Leave tracking polls only while this icon is hovered, with at most one
+pending dispatcher action. Hide, removal and recovery invalidate queued old
+events and tracking. <code dir="auto">SetMenuPolicy</code> selects context-only, primary-and-context
+or event-only behavior. The coarse <code dir="auto">Activated</code> event remains available. macOS
+supports button, tracking and coordinate events plus all three policies.
+Keyboard activation of the AppKit status button emits <code dir="auto">KeyboardActivate</code> at
+the icon center. The primary-and-context policy opens the current menu.
+Linux AppIndicator uses the desktop’s default policy. The opt-in X11 backend
+offers button events and click policy on XEmbed panels. It also reports pointer
+entry, motion and exit on the icon and distinguishes key activation when the
+panel gives the icon focus. Check the interaction flags (<code dir="auto">docs/desktop-linux-integration.md</code>).
+Tray title text is unsupported. Window-bound menu roles cannot be
+attached to a tray. Global shortcut reservation is atomic per batch. A bounded
+<code dir="auto">WH_KEYBOARD_LL</code> handler reports press and matching key release, ignores repeats,
+tracks only modifiers and registered keys, always calls the next hook and
+queues application callbacks. Hook delivery failures fault the registration.</p>
+<p>An active tray popup remains owned until native menu tracking returns.
+<code dir="auto">DisposeAsync</code> first closes admission and posts cancellation to that service’s
+broker; its UI callback ends the owned native menu before queued teardown.
+The private cancellation message carries a process-scoped, nonreused broker
+identity, so a recycled window handle cannot cancel a replacement broker’s menu.
+Synchronous disposal while a native tray menu is active is rejected.</p>
+<p>Clipboard supports text, UTF-8 HTML, images and explicit clear. Windows uses
+Unicode, CF_HTML and DIBV5 with bounded asynchronous open retries. Native
+clipboard writes replace existing formats; failure after <code dir="auto">EmptyClipboard</code>
+cannot restore old contents. Image buffers own tightly packed straight RGBA8
+pixels. Windows WIC decodes PNG with a 64 MP limit; ICO frame selection and DIB
+pixels use the shared managed decoder. Known-folder queries do not create directories.</p>
+<p>Image decoding accepts PNG and ICO. The shared ICO selector chooses the largest
+directory frame, breaking equal-area ties by bit depth, and validates input bounds.
+Decoded dimensions must match its directory. Managed DIB decoding accepts
+40/52/56/108/124-byte headers, 1/4/8-bit palettes, BGR555, BGR24, BGRA32,
+16/32-bit contiguous nonoverlapping bitfields and RLE4/8. Unknown headers or
+compression fail explicitly. DIB rows, palette and any present AND mask must
+fit the payload; an absent AND mask is accepted. Channel scaling rounds to the
+nearest RGBA8 value. A present AND mask overrides alpha even for BGRA32 pixels.
+Uncompressed negative-height rows and masks share the same orientation;
+compressed rows must be bottom-up. RLE pixels start with opaque palette entry
+zero, and the AND mask supplies transparency. These policies deliberately
+correct the pinned decoder’s RLE alpha and negative-height mask quirks.
+An RLE <code dir="auto">sizeImage</code> of zero uses the consumed end-of-bitmap marker to locate
+the AND mask; a nonzero value bounds the compressed extent explicitly.
+The header and RLE layouts follow Microsoft’s <a href="https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-bitmapv5header">DIB documentation</a>
+and <a href="https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression">bitmap compression specification</a>.</p>
+<p>Linux PNG frames use the public libpng 1.6 simplified API. This requires
+<code dir="auto">libpng16.so.16</code> directly (also a GdkPixbuf dependency on the supported Linux
+baseline). The complete-image read rejects incomplete PNG scanlines that
+GdkPixbuf’s progressive loader can accept. Returned RGBA storage is bounded to
+256 MiB. Untagged 16-bit PNG samples are interpreted as sRGB; tests cover exact
+RGBA, palette transparency, Adam7, 16-bit samples and BMP/PNG ICO frames, not
+every color-profile variant. ABI declarations follow the public <code dir="auto">png_image</code>
+version 1 layout in the <a href="https://www.libpng.org/pub/png/libpng-manual.txt">libpng documentation</a>.</p>
+<p>macOS PNG decoding reads numeric straight-alpha samples through
+<code dir="auto">NSBitmapImageRep.getPixel</code>, preserving low alpha and transparent RGB rather
+than drawing into a premultiplied bitmap. Its retained native bound is 16 MP
+and 32768 pixels per dimension. Windows and macOS also validate decompressed
+PNG row lengths, filter values and Adam7 pass extents before OS decoding;
+this is not a CRC/chunk-order validator or full PNG conformance check. Exact
+synthetic tests cover untagged samples, not every embedded color profile.</p>
+<p>The .NET host can present <strong>Open With</strong> on Windows and Linux. Given an
+<code dir="auto">IDesktopServices services</code>, a desktop window and a trusted absolute file path:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/0.4.2/_astro/ec.w36nc.css"><script type="module" src="/0.4.2/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="csharp"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> (services </span><span style="--0:#7FDBCA;--1:#096E72">is</span><span style="--0:#D6DEEB;--1:#403F53"> IOpenWithDialog chooser)</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">await</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#3B61B0">chooser</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">ShowOpenWithDialogAsync</span><span style="--0:#D6DEEB;--1:#403F53">(filePath, (INativeWindowHandle)</span><span style="--0:#B2CCD6;--1:#3B61B0">window</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#FAF39F;--1:#111111">Host</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="if (services is IOpenWithDialog chooser)    await chooser.ShowOpenWithDialogAsync(filePath, (INativeWindowHandle)window.Host);"><div></div></button></div></figure></div>
+<p>Pass one existing file. Relative paths, directories and URLs are rejected.
+The parent is optional. <code dir="auto">beforeAdmission</code> cancels a queued request. Once the OS
+takes over, use the dialog’s Cancel button. A normal return includes dismissal
+and does not prove that another app opened the file. Windows uses
+<a href="https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shopenwithdialog">SHOpenWithDialog</a>
+with <code dir="auto">OAIF_EXEC</code>. GTK uses <a href="https://docs.gtk.org/gtk3/ctor.AppChooserDialog.new.html">GtkAppChooserDialog</a>
+and <a href="https://docs.gtk.org/gio/method.AppInfo.launch.html">GAppInfo.launch</a> on confirmation.
+The SDK does not register a default handler or expose a guest endpoint.
+Windows and Linux reject <code dir="auto">MenuAction.Services</code>, <code dir="auto">HideOthers</code> and <code dir="auto">ShowAll</code>.</p>
+<p>Windows file dialogs support single/multiple files and folders, and save paths;
+message dialogs return typed button roles and accept optional role-specific
+labels. Labels must be nonblank, NUL-free and correspond to a configured button.
+Native user dismissal differs from caller cancellation. Cancellation retains
+the dialog until native Show returns and retries readiness-scoped cancellation;
+the same retained dialog’s IOleWindow supplies the synchronous close fallback.
+Shell validation prompts are closed only through that dialog’s active-popup
+ownership chain, on the same UI thread, before closing the root dialog.
+Queued parents are revalidated before showing, and destruction of a live modal
+parent cancels its owned dialog. Public and Templates use native known folders;
+AppLog requires an application identity and resolves its scoped log directory.
+Executable and Font mean user installation directories, not the running binary’s
+directory or a system font inventory; Windows explicitly rejects both.
+Generated unique COM wrappers
+are released with finalization suppressed before their explicit final release.</p>
+<p>Notifications require the caller’s own registered application identity and OS
+permission. A successful receipt means OS submission; it does not establish
+visible delivery or audible playback. <code dir="auto">Sound</code> selects Default, Silent or Named;
+only Named accepts <code dir="auto">SoundName</code>, a path-free ASCII token of at most 128 characters.
+Windows accepts its system-event names (for example <code dir="auto">Mail</code> or
+<code dir="auto">Notification.Mail</code>) and rejects unknown names rather than falling back. Linux
+sends the standard sound-name/suppress-sound hints; Named requires the server’s
+sound capability, while Silent remains valid without it. The server and user
+settings can still suppress or ignore presentation requests.</p>
+<p>Linux also accepts a bounded <code dir="auto">IconName</code> theme token or an owned <code dir="auto">Icon</code> RGBA image,
+mutually exclusive and at most 256 by 256 pixels. Images use standard image-data
+and require advertised image support; no arbitrary paths or URLs are accepted.
+Other platforms reject these custom icon options. macOS Named sound is restricted
+to supported audio assets inside the running app bundle, shorter than 30 seconds.
+Its <code dir="auto">ForegroundPresentation</code> defaults to Banner and requests the configured sound;
+Silent suppresses foreground presentation. Hosts that want silent macOS sounds
+must now set <code dir="auto">Sound = NotificationSound.Silent</code> explicitly. The foreground
+delegate tracks live service owners, forwards foreign notifications, and restores
+the prior delegate only while it still owns the slot. Per-request foreground
+policy survives the submitting service’s disposal while that broker remains
+installed. After the last service releases it, the host’s restored delegate
+controls any requests still queued in the OS. Notification activation is
+not provided by these options. All macOS consumers need the matching Apple ABI 9.
+Linux tray, notifications and Wayland global shortcuts depend on the relevant
+session services; Wayland shortcut registration is asynchronous and may require
+user consent. macOS services require the main thread and matching Apple shim.
+Linux tray menus show their prepared GTK subtree before publishing it to
+AppIndicator, including replacements and graph changes. The private X11
+interaction checks (<code dir="auto">tests/NetWiv.Desktop.Linux.Services.Tests/README.md</code>)
+exercise actual owned-panel selection and watcher recovery. The adapter uses
+its own AppIndicator subclass to disable legacy GtkStatusIcon/XEmbed fallback,
+which reproduced a passive-to-active recovery critical in the unmodified native
+class. The Ayatana backend requires a StatusNotifier host and checks the
+0.5.90 public class ABI before overriding the subclass fallback slot.
+For explicit XEmbed interaction, GTK shutdown and Unity launcher indicators,
+see Linux integration (<code dir="auto">docs/desktop-linux-integration.md</code>).</p>
+<p>On AppKit, call <code dir="auto">MacDesktopServices.SetDockProgress(new(TaskbarProgressState.Normal, .5))</code>
+on the UI dispatcher to display progress on the application icon. Indeterminate
+shows a striped track, Paused uses orange and Error uses red. The service
+respects existing Dock tile ownership. Sending None or disposing the owning
+service restores the default icon. Window-scoped progress, selected-edge drag
+and cursor confinement remain unsupported. Use the native window border for
+resizing. Relative pointer locking has separate semantics and must be selected
+explicitly.
+Each platform’s test project records its own validation boundary; a Windows
+pass does not establish Linux or macOS GUI acceptance.</p>
+<p>The implementations are newly authored against native OS interfaces; upstream
+Rust service implementations were not copied. Principal Windows ABI references:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/menurc/menus">Menus and accelerators</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/ns-shellapi-notifyicondataw">Notification icons</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/winmsg/lowlevelkeyboardproc">Low-level keyboard hooks</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setclipboarddata">Clipboard ownership</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/dataxchg/html-clipboard-format">CF_HTML</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog">File dialogs</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-taskdialog_button">TaskDialog buttons</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wic/-wic-about-windows-imaging-codec">WIC</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid">Known folder identifiers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-audio">Toast audio</a></li>
+<li><a href="https://specifications.freedesktop.org/notification/latest/hints.html">Desktop notification hints</a></li>
+<li><a href="https://developer.apple.com/documentation/usernotifications/unnotificationsound">Apple notification sound</a></li>
+</ul>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer></div></div></main></div></div></div></div></body></html>

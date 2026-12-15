@@ -1,0 +1,11 @@
+{
+  "version": "0.4.2",
+  "sdk": {
+    "commit": "249f51fea34f8868e6ca7ef7149ba849da157474",
+    "dirty": false
+  },
+  "site": {
+    "commit": "0013f50fddde430aa5d559be5403c10fe101dfdd",
+    "dirty": false
+  }
+}

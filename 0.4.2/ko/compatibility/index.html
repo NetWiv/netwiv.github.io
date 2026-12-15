@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Classic에서 Desktop으로 · NetWiv 0.4.2</title><meta name="description" content="0.4.0부터 C#이 창과 이벤트, IPC 권한을 직접 관리합니다. Classic 앱을 옮기려면 C# API와 프론트엔드 호출, 설정 및 저장 형식을 함께 검토하세요."><link rel="icon" href="/0.4.2/favicon.svg" type="image/svg+xml"><link rel="alternate" hreflang="en" href="/0.4.2/compatibility/"><link rel="alternate" hreflang="ko" href="/0.4.2/ko/compatibility/"><script>
+      // Same storage key and rules as the Starlight docs, so the theme carries across.
+      (() => {
+        const stored = localStorage.getItem('starlight-theme');
+        const theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+      })();
+    </script><link rel="stylesheet" href="/0.4.2/_astro/tokens.CxbVeAnN.css"><style>.hero:where(.astro-7a2o5lb2){padding-block:72px}.intro:where(.astro-7a2o5lb2){grid-column:1/5}.hero:where(.astro-7a2o5lb2) .viz:where(.astro-7a2o5lb2){grid-column:6/13}h1:where(.astro-7a2o5lb2){letter-spacing:-.03em;margin:0;font-size:clamp(32px,4vw,56px);line-height:1.1}table:where(.astro-7a2o5lb2){border-collapse:collapse;text-align:left;border-top:2px solid var(--rule);width:100%}td:where(.astro-7a2o5lb2),th:where(.astro-7a2o5lb2){border-bottom:1px solid var(--hair);overflow-wrap:anywhere;padding:14px 4px}td:where(.astro-7a2o5lb2){font:14px var(--nw-mono)}tr:where(.astro-7a2o5lb2)>:where(.astro-7a2o5lb2):last-child,li:where(.astro-7a2o5lb2)::marker{color:var(--accent)}ol:where(.astro-7a2o5lb2){margin:0;padding-left:1.5em}li:where(.astro-7a2o5lb2){max-width:68ch;padding:0 0 20px 8px}@media (width<=960px){.intro:where(.astro-7a2o5lb2),.hero:where(.astro-7a2o5lb2) .viz:where(.astro-7a2o5lb2){grid-column:1/13}.hero:where(.astro-7a2o5lb2){row-gap:36px}}@media (width<=560px){td:where(.astro-7a2o5lb2),th:where(.astro-7a2o5lb2){font-size:12px}}
+</style><link rel="stylesheet" href="/0.4.2/_astro/Mark.8zpMWdRj.css"><style>select:where(.astro-dyfz7xjc){color:inherit;background:var(--sl-color-bg,Canvas);border:1px solid var(--sl-color-gray-5,currentColor);font:inherit;cursor:pointer;max-width:100%;padding:.35rem .45rem;font-size:.875rem}select:where(.astro-dyfz7xjc):disabled{opacity:1;cursor:default}
+</style><script type="module" src="/0.4.2/_astro/page.cNngjUgL.js"></script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="top wrap"><a class="brand" href="/ko/" aria-label="NetWiv"><span class="mark" aria-hidden="true"><span class="mk-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="76 76 360 360" role="img" aria-label="NetWiv">
+  <rect x="160" y="88" width="264" height="264" rx="48" fill="#B9A8F5"/>
+  <rect x="76" y="148" width="288" height="288" rx="60" fill="#F6F5FB"/>
+  <rect x="88" y="160" width="264" height="264" rx="48" fill="#512BD4"/>
+  <rect x="152" y="224" width="40" height="136" fill="#FFFFFF"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="none" stroke="#512BD4" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="#B9A8F5"/>
+  <rect x="241" y="217" width="54" height="150" fill="#512BD4"/>
+  <rect x="248" y="224" width="40" height="136" fill="#FFFFFF"/>
+</svg>
+</span><span class="mk-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="76 76 360 360" role="img" aria-label="NetWiv">
+  <rect x="160" y="88" width="264" height="264" rx="48" fill="#512BD4"/>
+  <rect x="76" y="148" width="288" height="288" rx="60" fill="#17142A"/>
+  <rect x="88" y="160" width="264" height="264" rx="48" fill="#FFFFFF"/>
+  <rect x="152" y="224" width="40" height="136" fill="#512BD4"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="#B9A8F5"/>
+  <rect x="241" y="217" width="54" height="150" fill="#FFFFFF"/>
+  <rect x="248" y="224" width="40" height="136" fill="#512BD4"/>
+</svg>
+</span></span><span class="word">NetWiv</span></a><nav aria-label="주 메뉴"><a href="/0.4.2/ko/start/">빠른 시작</a><a href="/0.4.2/ko/guides/">문서</a><a href="/0.4.2/ko/api/">C# API</a><a href="/0.4.2/ko/frontend/">프론트엔드 SDK</a><a href="/ko/showcase/">쇼케이스</a><select data-doc-version="0.4.2" aria-label="문서 버전" disabled class="astro-dyfz7xjc"><option value="0.4.2" class="astro-dyfz7xjc">0.4.2</option></select><script type="module" src="/0.4.2/_astro/VersionPicker.astro_astro_type_script_index_0_lang.y1AzijbT.js"></script><a class="lang" href="/0.4.2/compatibility/" hreflang="en">English</a><label class="theme"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-theme-icon><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr">테마</span><select data-theme-select><option value="auto">자동</option><option value="light">라이트</option><option value="dark">다크</option></select></label><a class="icon-link" href="https://github.com/kim0522ms/NetWiv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg><span class="sr">GitHub</span></a></nav></header><main id="main"><aside class="wrap" data-version-notice hidden></aside><section class="hero wrap astro-7a2o5lb2"><div class="intro astro-7a2o5lb2"><h1 class="astro-7a2o5lb2">Classic에서 Desktop으로</h1><p class="astro-7a2o5lb2">0.4.0부터 C#이 창과 이벤트, IPC 권한을 직접 관리합니다. Classic 앱을 옮기려면 C# API와 프론트엔드 호출, 설정 및 저장 형식을 함께 검토하세요.</p><a href="/0.4.2/ko/start/" class="astro-7a2o5lb2">빠른 시작 읽기 →</a></div><div class="viz astro-7a2o5lb2"><table class="astro-7a2o5lb2"><thead class="astro-7a2o5lb2"><tr class="astro-7a2o5lb2"><td class="astro-7a2o5lb2"></td><th class="astro-7a2o5lb2">Classic</th><th class="astro-7a2o5lb2">Desktop</th></tr></thead><tbody class="astro-7a2o5lb2"><tr class="astro-7a2o5lb2"><th scope="row" class="astro-7a2o5lb2">브랜치</th><td class="astro-7a2o5lb2">maintenance/rust</td><td class="astro-7a2o5lb2">main</td></tr><tr class="astro-7a2o5lb2"><th scope="row" class="astro-7a2o5lb2">CLI</th><td class="astro-7a2o5lb2">NetWiv.Cli</td><td class="astro-7a2o5lb2">NetWiv.Toolchain</td></tr><tr class="astro-7a2o5lb2"><th scope="row" class="astro-7a2o5lb2">백엔드</th><td class="astro-7a2o5lb2">NetWiv.Core</td><td class="astro-7a2o5lb2">NetWiv.Desktop</td></tr><tr class="astro-7a2o5lb2"><th scope="row" class="astro-7a2o5lb2">TypeScript</th><td class="astro-7a2o5lb2">@netwiv/api</td><td class="astro-7a2o5lb2">@netwiv/desktop</td></tr><tr class="astro-7a2o5lb2"><th scope="row" class="astro-7a2o5lb2">릴리스 태그</th><td class="astro-7a2o5lb2">classic-v*</td><td class="astro-7a2o5lb2">v*</td></tr></tbody></table></div></section><section class="band wrap astro-7a2o5lb2"><div class="head astro-7a2o5lb2"><h2 class="astro-7a2o5lb2">이식 순서</h2></div><div class="viz astro-7a2o5lb2"><ol class="astro-7a2o5lb2"><li class="astro-7a2o5lb2">기존 앱은 Classic을 계속 사용할 수 있습니다. Classic은 보안 수정, 주요 회귀 수정과 필수 OS·의존성 업데이트를 받습니다. 새 기능은 Desktop에서 개발합니다.</li><li class="astro-7a2o5lb2">별도 폴더에서 Desktop 앱을 생성하세요. 두 CLI 모두 netwiv라는 명령을 쓰므로 프로젝트마다 하나만 등록합니다.</li><li class="astro-7a2o5lb2">C# 메서드를 DesktopEndpoint로 옮기고 호출자별 권한을 다시 지정하세요. 기존 플러그인 호출과 웹 SDK import도 기능별로 검토하세요.</li><li class="astro-7a2o5lb2">루트의 netwiv.conf.json을 새로 구성하세요. 기존 프로필과 Stronghold 저장소는 자동으로 열거나 변환하지 않습니다. 원본을 보존하고 데이터 이전을 따로 계획하세요.</li></ol><a href="/0.4.2/ko/guides/source/" class="astro-7a2o5lb2">기존 프론트엔드 연결하기 →</a></div></section></main><footer class="foot wrap"><div class="foot-brand"><span class="mark small" aria-hidden="true"><span class="mk-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="76 76 360 360" role="img" aria-label="NetWiv">
+  <rect x="160" y="88" width="264" height="264" rx="48" fill="#B9A8F5"/>
+  <rect x="76" y="148" width="288" height="288" rx="60" fill="#F6F5FB"/>
+  <rect x="88" y="160" width="264" height="264" rx="48" fill="#512BD4"/>
+  <rect x="152" y="224" width="40" height="136" fill="#FFFFFF"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="none" stroke="#512BD4" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="#B9A8F5"/>
+  <rect x="241" y="217" width="54" height="150" fill="#512BD4"/>
+  <rect x="248" y="224" width="40" height="136" fill="#FFFFFF"/>
+</svg>
+</span><span class="mk-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="76 76 360 360" role="img" aria-label="NetWiv">
+  <rect x="160" y="88" width="264" height="264" rx="48" fill="#512BD4"/>
+  <rect x="76" y="148" width="288" height="288" rx="60" fill="#17142A"/>
+  <rect x="88" y="160" width="264" height="264" rx="48" fill="#FFFFFF"/>
+  <rect x="152" y="224" width="40" height="136" fill="#512BD4"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="152,224 192,224 288,360 248,360" fill="#B9A8F5"/>
+  <rect x="241" y="217" width="54" height="150" fill="#FFFFFF"/>
+  <rect x="248" y="224" width="40" height="136" fill="#512BD4"/>
+</svg>
+</span></span><span>NetWiv · Apache-2.0</span></div><nav aria-label="바닥글"><a href="/0.4.2/ko/guides/">문서</a><a href="/0.4.2/ko/api/">C# API</a><a href="/0.4.2/ko/frontend/">프론트엔드 SDK</a><a href="/ko/showcase/">쇼케이스</a><a href="https://github.com/kim0522ms/NetWiv">GitHub</a><a href="https://github.com/kim0522ms/NetWiv/issues">버그 신고</a><a href="/ko/story/">인터뷰</a><a href="/ko/credits/">출처</a></nav><p>AI 코딩 에이전트와 함께 개발합니다.</p></footer><script>(function(){const themeIcons = {"auto":"\u003cpath d=\"M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z\"/>","light":"\u003cpath d=\"M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z\"/>","dark":"\u003cpath d=\"M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z\"/>"};
+
+      // Theme picker: auto follows the OS; the choice is shared with the docs.
+      const key = 'starlight-theme';
+      const select = document.querySelector('[data-theme-select]');
+      const icon = document.querySelector('[data-theme-icon]');
+      const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const apply = (choice) => {
+        document.documentElement.dataset.theme = choice === 'auto' ? system() : choice;
+        if (select) select.value = choice;
+        if (icon) icon.innerHTML = themeIcons[choice];
+      };
+      const stored = localStorage.getItem(key);
+      apply(stored === 'light' || stored === 'dark' ? stored : 'auto');
+      select?.addEventListener('change', () => {
+        const choice = select.value;
+        localStorage.setItem(key, choice === 'auto' ? '' : choice);
+        apply(choice);
+      });
+      matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (!localStorage.getItem(key)) apply('auto');
+      });
+    })();</script></body></html>

@@ -1,4 +1,4 @@
-# NetWiv Desktop 0.4.1 · read-only MCP
+# NetWiv Desktop 0.4.3 · read-only MCP
 
 Ask before downloading, installing, restoring tools or changing agent settings.
 Preserve existing configuration and never print secrets.
